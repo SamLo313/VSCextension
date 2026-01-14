@@ -1,0 +1,55 @@
+{
+  "name": "dev-tools-extension",
+  "displayName": "Dev Tools Extension",
+  "description": "Run dev commands, generate components and migrations",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "devtools.createComponent",
+        "title": "_Create Component"
+      },
+      {
+        "command": "devtools.createMigration",
+        "title": "_Create Migration"
+      },
+      {
+        "command": "devtools.createSeeder",
+        "title": "_Create Seeder"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "devtools",
+          "title": "Dev Tools",
+          "icon": "media/devtools.svg"
+        }
+      ]
+    },
+    "views": {
+      "devtools": [
+        {
+          "id": "devtools.actions",
+          "name": "Actions"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -watch -p ."
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "@types/node": "^20.5.6",
+    "vscode": "^1.77.0"
+  }
+}
